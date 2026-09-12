@@ -25,12 +25,16 @@ ColumnLimit: 0
 BreakBeforeBinaryOperators: None
 BreakBeforeTernaryOperators: false
 
-# no fake alignment
-AlignAfterOpenBracket: DontAlign
-AlignOperands: false
-AlignTrailingComments: false
-AlignConsecutiveAssignments: false
-AlignConsecutiveDeclarations: false
+# alignment
+AlignConsecutiveDeclarations: Consecutive
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveBitFields: Consecutive
+AlignArrayOfStructures: Left
+AlignEscapedNewlines: Left
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 1
+
 
 # pointer style: C, not C++
 PointerAlignment: Right

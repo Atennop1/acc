@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 #define EXPECT(expected_type, error_format)                                                                   \
-    if (*current_token_idx == lexems->count) {                                                                \
+    if ((size_t)*current_token_idx == lexems->count) {                                                                \
         fprintf(stderr, "Found end of tokens list [index %d]: ", *current_token_idx);                         \
         fprintf(stderr, error_format);                                                                        \
         fprintf(stderr, "\n");                                                                                \
@@ -20,7 +20,7 @@
     (*current_token_idx)++;
 
 #define RETURN_EXPECTED(result_token, expected_type, error_format)                                            \
-    if (*current_token_idx == lexems->count) {                                                                \
+    if ((size_t)*current_token_idx == lexems->count) {                                                                \
         fprintf(stderr, "Found end of tokens at index %d.\n", *current_token_idx);                            \
         return -1;                                                                                            \
     }                                                                                                         \
@@ -49,7 +49,7 @@ int parse_statement(list_t *lexems, int *current_token_idx, ast_statement_node_t
     EXPECT(TOKEN_RETURN_KEYWORD, "expected return");
 
     result->data.return_statement.expression = malloc(sizeof(ast_expression_node_t));
-    int epxression_result = parse_expression(lexems, current_token_idx, result->data.return_statement.expression);
+    int epxression_result                    = parse_expression(lexems, current_token_idx, result->data.return_statement.expression);
     if (epxression_result == -1) {
         fprintf(stderr, "Failed to parse statement.\n");
         return -1;
@@ -74,7 +74,7 @@ int parse_definition(list_t *lexems, int *current_token_idx, ast_definition_node
     EXPECT(TOKEN_OPEN_BRACE, "expected {");
 
     result->data.function_definition.body = malloc(sizeof(ast_statement_node_t));
-    int statement_result = parse_statement(lexems, current_token_idx, result->data.function_definition.body);
+    int statement_result                  = parse_statement(lexems, current_token_idx, result->data.function_definition.body);
     if (statement_result == -1) {
         fprintf(stderr, "Failed to parse statement.\n");
         return -1;
@@ -87,7 +87,7 @@ int parse_definition(list_t *lexems, int *current_token_idx, ast_definition_node
 int parse(list_t *lexems, ast_program_node_t *result) {
     // for now program equals function, so just pass everything to parse_definition
     int current_token_idx = 0;
-    result->definitions = list_create(128);
+    result->definitions   = list_create(128);
 
     ast_definition_node_t *function_node = malloc(sizeof(ast_definition_node_t));
     if (function_node == NULL) {
@@ -101,7 +101,7 @@ int parse(list_t *lexems, ast_program_node_t *result) {
         return -1;
     }
 
-    if (current_token_idx < lexems->count) {
+    if ((size_t)current_token_idx < lexems->count) {
         fprintf(stderr, "Found junk after main function: %s.\n", ((token_t *)list_get(lexems, current_token_idx))->value);
         return -1;
     }

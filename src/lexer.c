@@ -7,21 +7,21 @@
 
 typedef struct {
     token_type_t type;
-    char *pattern;
-    regex_t compiled_regex;
+    char        *pattern;
+    regex_t      compiled_regex;
 } token_context_t;
 
 token_context_t patterns[] = {
-    {TOKEN_IDENTIFIER, "[a-zA-Z_]\\w*\\b"},
-    {TOKEN_CONSTANT, "[0-9]+\\b"},
-    {TOKEN_INT_KEYWORD, "int\\b"},
-    {TOKEN_VOID_KEYWORD, "void\\b"},
-    {TOKEN_RETURN_KEYWORD, "return\\b"},
-    {TOKEN_OPEN_PARENTHESIS, "\\("},
-    {TOKEN_CLOSE_PARENTHESIS, "\\)"},
-    {TOKEN_OPEN_BRACE, "\\{"},
-    {TOKEN_CLOSE_BRACE, "\\}"},
-    {TOKEN_SEMICOLON, ";"},
+    {TOKEN_IDENTIFIER,        "[a-zA-Z_]\\w*\\b", {0}},
+    {TOKEN_CONSTANT,          "[0-9]+\\b",        {0}},
+    {TOKEN_INT_KEYWORD,       "int\\b",           {0}},
+    {TOKEN_VOID_KEYWORD,      "void\\b",          {0}},
+    {TOKEN_RETURN_KEYWORD,    "return\\b",        {0}},
+    {TOKEN_OPEN_PARENTHESIS,  "\\(",              {0}},
+    {TOKEN_CLOSE_PARENTHESIS, "\\)",              {0}},
+    {TOKEN_OPEN_BRACE,        "\\{",              {0}},
+    {TOKEN_CLOSE_BRACE,       "\\}",              {0}},
+    {TOKEN_SEMICOLON,         ";",                {0}},
 };
 
 const int TOKENS_COUNT = sizeof(patterns) / sizeof(patterns[0]);
@@ -61,7 +61,7 @@ char *read_file(const char *file_path) {
     }
 
     size_t read_size = fread(buffer, 1, length, file);
-    if (read_size != length) {
+    if (read_size != (size_t)length) {
         fprintf(stderr, "Error reading file into buffer: read %zu bytes, expected %ld bytes.\n", read_size, length);
         free(buffer);
         fclose(file);
@@ -98,8 +98,8 @@ int lex(const char *source_file_path, list_t *output) {
         }
 
         regmatch_t match;
-        int max_token_length = -1;
-        int best_token_index = -1;
+        int        max_token_length = -1;
+        int        best_token_index = -1;
 
         // searching for matching of some token at the beginning of string
         for (int i = 0; i < TOKENS_COUNT; i++) {
@@ -126,8 +126,8 @@ int lex(const char *source_file_path, list_t *output) {
         }
 
         token_t *new_token = malloc(sizeof(token_t));
-        new_token->type = patterns[best_token_index].type;
-        new_token->value = malloc(max_token_length + 1);
+        new_token->type    = patterns[best_token_index].type;
+        new_token->value   = malloc(max_token_length + 1);
         strncpy(new_token->value, input_ptr, max_token_length);
         new_token->value[max_token_length] = '\0';
 

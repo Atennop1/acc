@@ -14,7 +14,7 @@ list_t list_create(int capacity) {
     }
 
     result.capacity = capacity;
-    result.count = 0;
+    result.count    = 0;
     return result;
 }
 
@@ -34,13 +34,13 @@ void list_append(list_t *l, void *item) {
 }
 
 void *list_get(list_t *l, int index) {
-    assert(index >= 0 && index < l->count && "Index out of bounds");
+    assert(index >= 0 && (size_t)index < l->count && "Index out of bounds");
     return l->items[index];
 }
 
 void list_free(list_t *l) {
     free(l->items);
-    l->items = NULL;
-    l->count = 0;
+    l->items    = NULL;
+    l->count    = 0;
     l->capacity = 0;
 }

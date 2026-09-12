@@ -43,6 +43,15 @@
 // ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣰⣤⣄⣀⢀⠀⢠⡅⠀⠀⢀⣤⣤⡼⠧⣤⣤⣠⣤⣤⣄⡀⡀⣰⣦⣣⠈⡡⣽
 // ⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣹⣿⣿⣿⣾⣷⣾⡗⣒⠶⣿⣿⣿⡷⣾⣿⣿⣿⣿⣿⣿⢿⣿⣿⣿⣿⣿⣿⣿
 
+char *strdup(const char *s) {
+    size_t length = strlen(s) + 1;
+    char  *copy   = malloc(length);
+    if (copy != NULL) {
+        memcpy(copy, s, length);
+    }
+    return copy;
+}
+
 char *get_basename_without_ext(const char *path) {
     char *basename = strdup(path);
     if (basename == NULL) { return NULL; }
@@ -54,11 +63,11 @@ char *get_basename_without_ext(const char *path) {
 }
 
 int main(int argc, char **argv) {
-    int until_lexer = 0;
-    int until_parser = 0;
+    int until_lexer   = 0;
+    int until_parser  = 0;
     int until_codegen = 0;
 
-    int do_emit = 0;
+    int   do_emit          = 0;
     char *source_file_path = NULL;
     char *output_file_path = NULL;
 
@@ -127,7 +136,7 @@ int main(int argc, char **argv) {
     }
 
     char command[512];
-    int status_code = 0;
+    int  status_code = 0;
 
     // preprocessing source file
     snprintf(command, sizeof(command), "gcc -E -P %s -o preprocessed.i", source_file_path);
@@ -203,7 +212,7 @@ int main(int argc, char **argv) {
     printf("Code emitted.\n");
 
     // freeing resources
-    for (int i = 0; i < tokens_list.count; i++) {
+    for (size_t i = 0; i < tokens_list.count; i++) {
         token_t *t = (token_t *)list_get(&tokens_list, i);
         free(t->value);
         free(t);

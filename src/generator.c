@@ -21,14 +21,14 @@ int immediate_from_expression(ast_expression_node_t *expression, ir_operand_node
         return -1;
     }
 
-    (*result)->type = IR_OPERAND_IMMEDIATE;
+    (*result)->type                 = IR_OPERAND_IMMEDIATE;
     (*result)->data.immediate.value = expression->data.constant_expression.value;
     return 0;
 }
 
 int instructions_from_statement(ast_statement_node_t *statement, list_t *result) {
     ir_instruction_node_t *mov = malloc(sizeof(ir_instruction_node_t));
-    mov->type = IR_INSTRUCTION_MOV;
+    mov->type                  = IR_INSTRUCTION_MOV;
     list_append(result, mov);
 
     if (immediate_from_expression(statement->data.return_statement.expression, &mov->data.mov.left) != 0) {
@@ -42,7 +42,7 @@ int instructions_from_statement(ast_statement_node_t *statement, list_t *result)
     }
 
     ir_instruction_node_t *ret = malloc(sizeof(ir_instruction_node_t));
-    ret->type = IR_INSTRUCTION_RET;
+    ret->type                  = IR_INSTRUCTION_RET;
     list_append(result, ret);
     return 0;
 }
@@ -58,7 +58,7 @@ int generate(ast_program_node_t *ast_program, ir_program_node_t *result) {
     list_append(&result->functions, function_node);
 
     ast_definition_node_t *ast_definition = list_get(&ast_program->definitions, 0);
-    function_node->name = ast_definition->data.function_definition.name;
+    function_node->name                   = ast_definition->data.function_definition.name;
 
     function_node->instructions = list_create(128);
     if (instructions_from_statement(ast_definition->data.function_definition.body, &function_node->instructions) != 0) {

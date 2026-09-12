@@ -39,7 +39,7 @@ int emit_instruction(FILE *output, ir_instruction_node_t *instruction) {
 int emit_function(FILE *output, ir_function_node_t *function) {
     fprintf(output, "%s:\n", function->name);
 
-    for (int i = 0; i < function->instructions.count; i++) {
+    for (size_t i = 0; i < function->instructions.count; i++) {
         if (emit_instruction(output, (ir_instruction_node_t *)list_get(&function->instructions, i)) != 0) {
             fprintf(stderr, "Failed to emit instruction into function %s.\n", function->name);
             return -1;
@@ -59,7 +59,7 @@ int emit(char *filename, ir_program_node_t *program) {
 
     fprintf(output, "    .globl main\n");
 
-    for (int i = 0; i < program->functions.count; i++) {
+    for (size_t i = 0; i < program->functions.count; i++) {
         if (emit_function(output, (ir_function_node_t *)list_get(&program->functions, i)) != 0) {
             fprintf(stderr, "Failed to emit function into %s.\n", filename);
             return -1;
